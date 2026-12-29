@@ -1,0 +1,17 @@
+# Build outputs
+/bin/
+/build/
+/release/
+/manticore-smbclient-ng
+*.exe
+*.test
+*.out
+
+# Local Go workspace and environment
+go.work
+go.work.sum
+.env
+
+# Local project notes and agent configuration
+/.private/
+/.claude/

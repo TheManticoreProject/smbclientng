@@ -4,9 +4,8 @@ on:
   release:
     types: [published]
 
-env:
-  GO_VERSION: '1.24'
-  BINARY_NAME: smbclient-ng
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -18,6 +17,7 @@ jobs:
       matrix:
         os: [linux, windows, darwin]
         arch: [amd64, arm64, 386]
+        binaryname: [manticore-smbclient-ng]
         # Exclude incompatible GOOS/GOARCH combinations.
         exclude:
           - os: darwin
@@ -28,25 +28,21 @@ jobs:
       CGO_ENABLED: '0'
 
     steps:
-      - name: Checkout smbclient-ng
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          path: smbclient-ng
 
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: ${{ env.GO_VERSION }}
-          cache-dependency-path: smbclient-ng/go.sum
+          go-version-file: go.mod
 
       - name: Build binary
-        working-directory: smbclient-ng
         env:
           GOOS: ${{ matrix.os }}
           GOARCH: ${{ matrix.arch }}
         run: |
           mkdir -p release
-          OUTPUT_PATH="release/${BINARY_NAME}-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.os == 'windows' && '.exe' || '' }}"
+          OUTPUT_PATH="release/${{ matrix.binaryname }}-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.os == 'windows' && '.exe' || '' }}"
           go build -ldflags="-s -w" -o "$OUTPUT_PATH"
 
       - name: Upload the release binaries
@@ -54,5 +50,5 @@ jobs:
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           tag: ${{ github.ref }}
-          file: smbclient-ng/release/${{ env.BINARY_NAME }}-*
+          file: ./release/${{ matrix.binaryname }}-*
           file_glob: true

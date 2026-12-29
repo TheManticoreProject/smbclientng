@@ -4,8 +4,8 @@ import (
 	"bytes"
 	"fmt"
 
-	"github.com/TheManticoreProject/smbclient-ng/core/shell"
-	"github.com/TheManticoreProject/smbclient-ng/core/utils"
+	"github.com/TheManticoreProject/smbclientng/core/shell"
+	"github.com/TheManticoreProject/smbclientng/core/utils"
 )
 
 func init() {

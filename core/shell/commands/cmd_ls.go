@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	smbclient "github.com/TheManticoreProject/Manticore/network/smb/client"
-	"github.com/TheManticoreProject/smbclient-ng/core/shell"
+	"github.com/TheManticoreProject/smbclientng/core/shell"
 )
 
 func init() {

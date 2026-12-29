@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/TheManticoreProject/smbclient-ng/core/client"
+	"github.com/TheManticoreProject/smbclientng/core/client"
 )
 
 // captureStdout runs f with os.Stdout redirected to a pipe and returns what it

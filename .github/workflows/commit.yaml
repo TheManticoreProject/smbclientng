@@ -6,28 +6,23 @@ on:
       - '**'
   pull_request:
 
-env:
-  GO_VERSION: '1.24'
-  BINARY_NAME: smbclient-ng
+permissions:
+  contents: read
 
 jobs:
   test:
     name: Lint, vet and test
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout smbclient-ng
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          path: smbclient-ng
 
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: ${{ env.GO_VERSION }}
-          cache-dependency-path: smbclient-ng/go.sum
+          go-version-file: go.mod
 
       - name: Check formatting
-        working-directory: smbclient-ng
         run: |
           unformatted="$(gofmt -l .)"
           if [ -n "$unformatted" ]; then
@@ -37,11 +32,9 @@ jobs:
           fi
 
       - name: Vet
-        working-directory: smbclient-ng
         run: go vet ./...
 
       - name: Test
-        working-directory: smbclient-ng
         run: go test ./...
 
   build:
@@ -54,6 +47,7 @@ jobs:
       matrix:
         os: [linux, windows, darwin]
         arch: [amd64, arm64, 386]
+        binaryname: [manticore-smbclient-ng]
         # Exclude incompatible GOOS/GOARCH combinations.
         exclude:
           - os: darwin
@@ -64,23 +58,19 @@ jobs:
       CGO_ENABLED: '0'
 
     steps:
-      - name: Checkout smbclient-ng
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          path: smbclient-ng
 
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: ${{ env.GO_VERSION }}
-          cache-dependency-path: smbclient-ng/go.sum
+          go-version-file: go.mod
 
       - name: Build binary
-        working-directory: smbclient-ng
         env:
           GOOS: ${{ matrix.os }}
           GOARCH: ${{ matrix.arch }}
         run: |
           mkdir -p build
-          OUTPUT_PATH="build/${BINARY_NAME}-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.os == 'windows' && '.exe' || '' }}"
+          OUTPUT_PATH="build/${{ matrix.binaryname }}-${{ matrix.os }}-${{ matrix.arch }}${{ matrix.os == 'windows' && '.exe' || '' }}"
           go build -ldflags="-s -w" -o "$OUTPUT_PATH"

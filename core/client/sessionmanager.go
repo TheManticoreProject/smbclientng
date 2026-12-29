@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/TheManticoreProject/smbclient-ng/core/utils"
+	"github.com/TheManticoreProject/smbclientng/core/utils"
 
 	smbclient "github.com/TheManticoreProject/Manticore/network/smb/client"
 	"github.com/TheManticoreProject/Manticore/windows/credentials"

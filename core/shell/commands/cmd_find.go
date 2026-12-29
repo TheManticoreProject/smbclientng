@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/TheManticoreProject/smbclient-ng/core/shell"
-	"github.com/TheManticoreProject/smbclient-ng/core/utils"
+	"github.com/TheManticoreProject/smbclientng/core/shell"
+	"github.com/TheManticoreProject/smbclientng/core/utils"
 
 	smbclient "github.com/TheManticoreProject/Manticore/network/smb/client"
 )

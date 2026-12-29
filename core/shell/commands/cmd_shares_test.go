@@ -3,7 +3,7 @@ package commands
 import (
 	"testing"
 
-	"github.com/TheManticoreProject/smbclient-ng/core/client"
+	"github.com/TheManticoreProject/smbclientng/core/client"
 )
 
 func TestShareRights(t *testing.T) {

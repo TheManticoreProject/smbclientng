@@ -116,7 +116,7 @@ func TestCompleteLocalMultiLevel(t *testing.T) {
 	}
 
 	// One level deep: completing "alpha/" must list alpha's entries, each
-	// prefixed with the typed directory portion — this is the behaviour that
+	// prefixed with the typed directory portion. This is the behaviour that
 	// was previously broken.
 	want := sorted([]string{"alpha" + sep + "beta" + sep, "alpha" + sep + "note.txt"})
 	if got := sorted(s.completeLocal(false)("get alpha" + sep)); !reflect.DeepEqual(got, want) {
@@ -138,7 +138,7 @@ func TestCompleteLocalMultiLevel(t *testing.T) {
 
 // TestCompleterEngineMultiLevel drives the real chzyer/readline completion
 // engine (readline.Do) end to end to prove that a directory completed at one
-// level can be descended into on the next TAB — the behaviour the dynamic-path
+// level can be descended into on the next TAB. This is the behaviour the dynamic-path
 // completer restores.
 func TestCompleterEngineMultiLevel(t *testing.T) {
 	root := t.TempDir()

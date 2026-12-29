@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/TheManticoreProject/smbclient-ng/core/shell"
+	"github.com/TheManticoreProject/smbclientng/core/shell"
 )
 
 // printNumbered renders file contents with right-aligned line numbers in a

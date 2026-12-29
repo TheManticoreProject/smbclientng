@@ -1,6 +1,6 @@
 package commands
 
-import "github.com/TheManticoreProject/smbclient-ng/core/shell"
+import "github.com/TheManticoreProject/smbclientng/core/shell"
 
 // This file registers placeholder commands for features that the
 // Manticore SMB stack does not expose yet (DCE/RPC srvsvc/samr, snapshots,

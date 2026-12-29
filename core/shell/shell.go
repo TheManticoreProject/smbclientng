@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/TheManticoreProject/smbclient-ng/core/client"
+	"github.com/TheManticoreProject/smbclientng/core/client"
 
 	"github.com/chzyer/readline"
 )

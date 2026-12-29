@@ -4,7 +4,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/TheManticoreProject/smbclient-ng/core/shell"
+	"github.com/TheManticoreProject/smbclientng/core/shell"
 )
 
 func init() {

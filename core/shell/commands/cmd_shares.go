@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/TheManticoreProject/smbclient-ng/core/client"
-	"github.com/TheManticoreProject/smbclient-ng/core/shell"
+	"github.com/TheManticoreProject/smbclientng/core/client"
+	"github.com/TheManticoreProject/smbclientng/core/shell"
 )
 
 // MS-SRVS 2.2.2.4 share type (STYPE_*) bit masks.

@@ -1,6 +1,6 @@
 package commands
 
-import "github.com/TheManticoreProject/smbclient-ng/core/shell"
+import "github.com/TheManticoreProject/smbclientng/core/shell"
 
 func init() {
 	shell.RegisterCommand(&shell.Command{

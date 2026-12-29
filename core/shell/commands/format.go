@@ -4,7 +4,7 @@ import (
 	"fmt"
 
 	smbclient "github.com/TheManticoreProject/Manticore/network/smb/client"
-	"github.com/TheManticoreProject/smbclient-ng/core/shell"
+	"github.com/TheManticoreProject/smbclientng/core/shell"
 )
 
 // Windows file attribute bits used to render the ls metadata column. These match
